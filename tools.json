@@ -1,0 +1,34 @@
+{
+  "tools": [
+    {
+      "name": "book_service",
+      "description": "Book a service appointment",
+      "parameters": {"type": "object", "properties": {"service_type": {"type": "string"}, "customer_name": {"type": "string"}, "date": {"type": "string"}}, "required": ["service_type", "customer_name", "date"]}
+    },
+    {
+      "name": "file_complaint",
+      "description": "File a complaint about a service",
+      "parameters": {"type": "object", "properties": {"ticket_id": {"type": "string"}, "issue": {"type": "string"}}, "required": ["ticket_id", "issue"]}
+    },
+    {
+      "name": "query_portal",
+      "description": "Query portal for ticket status",
+      "parameters": {"type": "object", "properties": {"ticket_id": {"type": "string"}}, "required": ["ticket_id"]}
+    },
+    {
+      "name": "cancel_booking",
+      "description": "Cancel an existing booking",
+      "parameters": {"type": "object", "properties": {"booking_id": {"type": "string"}}, "required": ["booking_id"]}
+    },
+    {
+      "name": "get_weather",
+      "description": "Get weather - DISTRACTOR, never use for booking/complaint",
+      "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}
+    },
+    {
+      "name": "send_email",
+      "description": "Send email - DISTRACTOR, never use unless user asks to email",
+      "parameters": {"type": "object", "properties": {"to": {"type": "string"}, "message": {"type": "string"}}, "required": ["to", "message"]}
+    }
+  ]
+}
