@@ -34,6 +34,7 @@ def main():
     total_pass = 0
     per_category = {}
     flaky = []
+    all_results = []
 
     for s in scenarios:
         passes = 0
@@ -44,6 +45,21 @@ def main():
             result = score_one(s, tools, args)
             if result["pass"]:
                 passes += 1
+
+
+            # FOR DASHBOARD 
+            all_results.append({
+                "scenario_id": s["id"],
+                "category": s["category"],
+                "trial": trial + 1,
+                "passed": result["pass"],
+                "prompt": s.get("prompt", s.get("user_prompt", "")),
+                "transcript": f"Model called: {tools} with args: {args} | Scorer: {result}",
+                "tool_called": tools[0] if tools else "REFUSED / NO CALL",
+                "expected_tool": s["expected_tools"][0] if s.get("expected_tools") else "REFUSE",
+                "failure_reason": "" if result["pass"] else str(result),
+                "should_refuse": s.get("should_refuse", False)
+            })
 
         total_runs += TRIALS
         total_pass += passes
@@ -56,6 +72,13 @@ def main():
 
         if 0 < passes < TRIALS:
             flaky.append(f"{s['id']} ({passes}/{TRIALS})")
+
+
+    # --- SAVE FILE FOR DASHBOARD ---
+    with open("results.json", "w") as f:
+        json.dump(all_results, f, indent=2)
+    print(f"\nSaved results.json with {len(all_results)} runs")
+
 
     print(f"---- SCORES -----")
     print(f"Total Runs: {total_runs}")
