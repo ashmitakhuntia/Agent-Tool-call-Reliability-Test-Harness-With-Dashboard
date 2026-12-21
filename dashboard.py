@@ -8,7 +8,7 @@ st.title("📊 Cehpoint - AI Agent Eval Dashboard")
 
 # Load data
 try:
-    with open("results.json") as f:
+    with open("results/results.json") as f:
         results = json.load(f)
     with open("scenarios.json") as f:
         scenarios = json.load(f)
