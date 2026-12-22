@@ -98,6 +98,8 @@ cd Agent-Tool-call-Reliability-Test-Harness-With-Dashboard
 ### Step 2: Install dependencies
 ```bash
 pip install -r requirements.txt
+mkdir logs
+mkdir results
 ```
 
 ## How to Use
