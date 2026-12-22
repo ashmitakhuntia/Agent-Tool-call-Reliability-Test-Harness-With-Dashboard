@@ -4,6 +4,10 @@ import logging
 import time
 from mock_tools import run_tool
 from scorer import score_one
+import os
+
+os.makedirs("logs", exist_ok=True)
+os.makedirs("results", exist_ok=True)
 
 # --- LOGGING ---
 logging.basicConfig(
