@@ -92,7 +92,7 @@ User Request -> Prompt Style (Zero / Few / CoT) -> Mock Agent
 ### Step 1: Clone
 ```bash
 git clone https://github.com/ashmitakhuntia/Agent-Tool-call-Reliability-Test-Harness-With-Dashboard.git
-cd ai-eval-harness
+cd Agent-Tool-call-Reliability-Test-Harness-With-Dashboard
 ```
 
 ### Step 2: Install dependencies
